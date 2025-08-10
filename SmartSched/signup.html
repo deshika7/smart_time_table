@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Signup - SmartSched</title>
+  <style>
+    body {
+      background-color: #f38af7;
+      color: white;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background-color: #66066d;
+      padding: 30px 40px;
+      border-radius: 12px;
+      width: 320px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: none;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #4a044e;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      color: white;
+    }
+    button:hover {
+      background-color: #3a0340;
+    }
+    .back-link {
+      margin-top: 20px;
+      display: block;
+      color: #f8b195;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .error {
+      color: #ffcccb;
+      margin-bottom: 10px;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Create Account</h2>
+    <form id="signupForm">
+      <input type="text" id="name" placeholder="Your Name" required />
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <input type="text" id="college" placeholder="College Name" required />
+      <select id="role" required>
+        <option value="">Select Role</option>
+        <option value="admin">Admin</option>
+        <option value="faculty">Faculty</option>
+        <option value="student">Student</option>
+      </select>
+      <div class="error" id="errorMsg"></div>
+      <button type="submit">Sign Up</button>
+    </form>
+    <span class="back-link" onclick="window.location.href='smart.html'">← Back to Home</span>
+  </div>
+
+  <script>
+    const form = document.getElementById('signupForm');
+    const errorMsg = document.getElementById('errorMsg');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+
+      const name = form.name.value.trim();
+      const email = form.email.value.trim().toLowerCase();
+      const password = form.password.value.trim();
+      const college = form.college.value.trim();
+      const role = form.role.value;
+
+      if (!name || !email || !password || !college || !role) {
+        errorMsg.textContent = 'All fields are required.';
+        return;
+      }
+
+      // Get existing users array or create empty
+      let users = JSON.parse(localStorage.getItem('users')) || [];
+
+      // Check if email already registered
+      if (users.some(u => u.email === email)) {
+        errorMsg.textContent = 'Email is already registered.';
+        return;
+      }
+
+      // Create new user object
+      const newUser = {
+        name,
+        email,
+        password,  // Note: storing password in plain text is insecure — demo only
+        college,
+        role
+      };
+
+      // Add new user to array
+      users.push(newUser);
+
+      // Save back to localStorage
+      localStorage.setItem('users', JSON.stringify(users));
+
+      // Optionally save current logged in user info
+      localStorage.setItem('currentUser', JSON.stringify(newUser));
+
+      // Redirect based on role
+      if (role === 'student') {
+        window.location.href = 'homestu.html';
+      } else {
+        window.location.href = 'home.html';
+      }
+    });
+  </script>
+</body>
+</html>

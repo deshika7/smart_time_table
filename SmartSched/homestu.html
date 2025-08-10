@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Home - SmartSched</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background-color: #f8f0fc;
+      color: #330044;
+    }
+    header {
+      background-color: #66066d;
+      color: white;
+      padding: 15px 20px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+    main {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+    section {
+      margin-bottom: 30px;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(102, 6, 109, 0.2);
+    }
+    h2 {
+      margin-top: 0;
+      color: #66066d;
+    }
+    /* Timetable styles */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid #d4b8db;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background-color: #66066d;
+      color: white;
+    }
+    /* Notification styles */
+    .notification {
+      background-color: #f4c2f4;
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      color: #330044;
+      box-shadow: inset 0 0 5px #d9a7e2;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    Student Dashboard - SmartSched
+  </header>
+
+  <main>
+    <section id="timetable-section">
+      <h2>Your Timetable</h2>
+      <table id="timetable">
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>9 AM - 10 AM</th>
+            <th>10 AM - 11 AM</th>
+            <th>11 AM - 12 PM</th>
+            <th>12 PM - 1 PM</th>
+            <th>2 PM - 3 PM</th>
+            <th>3 PM - 4 PM</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Sample timetable rows -->
+          <tr>
+            <td>Monday</td>
+            <td>Math</td>
+            <td>Physics</td>
+            <td>Break</td>
+            <td>Chemistry</td>
+            <td>English</td>
+            <td>Free</td>
+          </tr>
+          <tr>
+            <td>Tuesday</td>
+            <td>Biology</td>
+            <td>Math</td>
+            <td>Break</td>
+            <td>Computer Sci</td>
+            <td>History</td>
+            <td>Free</td>
+          </tr>
+          <!-- Add more days as needed -->
+        </tbody>
+      </table>
+    </section>
+
+    <section id="notifications-section">
+      <h2>Notifications</h2>
+      <div class="notification">Exam schedule released for next week.</div>
+      <div class="notification">Submit your project report by Friday.</div>
+      <div class="notification">New timetable effective from next month.</div>
+      <!-- More notifications dynamically -->
+    </section>
+  </main>
+</body>
+</html>
